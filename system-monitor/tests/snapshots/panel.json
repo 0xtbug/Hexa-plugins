@@ -1,0 +1,72 @@
+{
+  "title": "System Monitor",
+  "widgets": [
+    {
+      "heading": "web-1"
+    },
+    {
+      "bar": {
+        "fraction": 0.11999999731779099,
+        "label": "CPU",
+        "value": "12% of 2 cores"
+      }
+    },
+    {
+      "bar": {
+        "fraction": 0.39851200580596924,
+        "label": "Memory",
+        "value": "3.1/7.7 GB"
+      }
+    },
+    {
+      "bar": {
+        "fraction": 0.4186895787715912,
+        "label": "Disk",
+        "value": "20/49 GB"
+      }
+    },
+    {
+      "stat": {
+        "label": "Swap",
+        "value": "0.2/2.0 GB"
+      }
+    },
+    {
+      "stat": {
+        "label": "Uptime",
+        "value": "1d 5h 38m"
+      }
+    },
+    {
+      "stat": {
+        "label": "Load",
+        "value": "0.42 0.35 0.30"
+      }
+    },
+    "separator",
+    {
+      "chart": {
+        "label": "CPU 12%",
+        "points": [
+          12.0
+        ]
+      }
+    },
+    {
+      "chart": {
+        "label": "Download 1.2 MB/s",
+        "points": [
+          1258291.0
+        ]
+      }
+    },
+    {
+      "chart": {
+        "label": "Upload 20 KB/s",
+        "points": [
+          20480.0
+        ]
+      }
+    }
+  ]
+}

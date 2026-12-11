@@ -1,0 +1,37 @@
+name: Release
+
+# A maintainer pushes <folder>-v<version>, such as system-monitor-v1.0.0;
+# the folder may be under examples/.
+on:
+  push:
+    tags: ["*-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip2
+      - run: cargo install --locked --git https://github.com/0xtbug/Hexa --branch dev cargo-hexa
+      - name: Find the plugin
+        id: plugin
+        run: |
+          name="${GITHUB_REF_NAME%-v*}"
+          dir=$(sed -n 's/^path = "\(.*\)"/\1/p' catalog.toml | grep -E "(^|/)$name\$" | head -1)
+          test -n "$dir" || { echo "no plugin folder named $name in catalog.toml"; exit 1; }
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' "$dir/plugin.toml" | head -1)
+          test "v$version" = "${GITHUB_REF_NAME##*-}" || { echo "plugin.toml says $version"; exit 1; }
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+      - name: Test and pack
+        working-directory: ${{ steps.plugin.outputs.dir }}
+        run: cargo hexa check && cargo hexa build && cargo test && cargo hexa pack
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.plugin.outputs.dir }}/*.hexa-plugin

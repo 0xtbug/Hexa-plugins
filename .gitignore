@@ -1,0 +1,7 @@
+target/
+*.hexa-plugin
+# Your own copy of .cargo/config.toml.example.
+.cargo/config.toml
+# Locked again once these build against Hexa's dev branch instead of a
+# local [patch]; a lock written with the patch doesn't match the git source.
+Cargo.lock

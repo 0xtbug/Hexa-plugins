@@ -1,0 +1,19 @@
+# Every plugin in the catalog. A plugin in this repository has a path; one
+# kept elsewhere has its repository and the tag of the release to list.
+#
+# [[plugin]]
+# id = "com.example.thing"
+# repository = "https://github.com/someone/hexa-thing"
+# tag = "v1.0.0"
+
+[[plugin]]
+id = "dev.hexa.system-monitor"
+path = "system-monitor"
+
+[[plugin]]
+id = "dev.hexa.example.hello-command"
+path = "examples/hello-command"
+
+[[plugin]]
+id = "dev.hexa.example.snow-cat"
+path = "examples/snow-cat"

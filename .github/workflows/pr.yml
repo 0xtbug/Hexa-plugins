@@ -1,0 +1,33 @@
+name: Plugins
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Pull requests run code from anyone: no secrets, read-only.
+permissions:
+  contents: read
+
+jobs:
+  plugins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip2
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            system-monitor
+            examples/hello-command
+            examples/snow-cat
+      - run: cargo install --locked --git https://github.com/0xtbug/Hexa --branch dev cargo-hexa
+      - name: Check, build and test every plugin kept here
+        run: |
+          for dir in $(sed -n 's/^path = "\(.*\)"/\1/p' catalog.toml); do
+            echo "::group::$dir"
+            (cd "$dir" && cargo hexa check && cargo hexa build && cargo test)
+            echo "::endgroup::"
+          done

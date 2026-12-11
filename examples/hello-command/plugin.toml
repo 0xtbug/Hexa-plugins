@@ -1,0 +1,10 @@
+id = "dev.hexa.example.hello-command"
+name = "Example: Hello Command"
+version = "1.0.0"
+api = "0.2"
+description = "A palette command that says hello and counts how often it ran."
+author = "Hexa"
+
+[permissions]
+commands = true
+storage = true

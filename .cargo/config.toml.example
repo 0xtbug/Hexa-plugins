@@ -1,0 +1,6 @@
+# Copy to .cargo/config.toml to build every plugin here against a local
+# checkout of Hexa instead of its dev branch on GitHub, for example while
+# changing the SDK or the test harness. Use absolute paths.
+[patch."https://github.com/0xtbug/Hexa"]
+hexa-plugin-sdk = { path = "/path/to/Hexa/crates/plugin-sdk" }
+hexa-plugin-test = { path = "/path/to/Hexa/crates/plugin-test" }
