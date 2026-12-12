@@ -52,7 +52,7 @@ fn status_after_two_samples() {
     );
     let item = h.status(0).expect("a status item");
     assert_eq!(item.tooltip.as_deref(), Some("System Monitor: web-1"));
-    assert!(item.opens_panel);
+    assert_eq!(item.opens_panel.as_deref(), Some("main"));
     assert_eq!(h.execs().len(), 2);
     assert!(
         h.execs()

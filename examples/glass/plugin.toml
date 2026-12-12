@@ -1,7 +1,7 @@
 id = "dev.hexa.example.glass"
 name = "Example: Glass"
-version = "1.1.0"
-api = "0.5"
+version = "1.2.0"
+api = "0.6"
 description = "A see-through window and a dark color scheme to match, turned on and off from the palette."
 author = "Hexa"
 themes = ["assets/glass.json"]

@@ -1,7 +1,7 @@
 id = "dev.hexa.example.hello-command"
 name = "Example: Hello Command"
-version = "1.3.0"
-api = "0.5"
+version = "1.4.0"
+api = "0.6"
 description = "A palette command that says hello and counts how often it ran."
 author = "Hexa"
 
