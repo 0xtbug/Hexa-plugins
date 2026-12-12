@@ -11,6 +11,10 @@ id = "dev.hexa.system-monitor"
 path = "system-monitor"
 
 [[plugin]]
+id = "dev.hexa.auto-sudo"
+path = "auto-sudo"
+
+[[plugin]]
 id = "dev.hexa.example.hello-command"
 path = "examples/hello-command"
 

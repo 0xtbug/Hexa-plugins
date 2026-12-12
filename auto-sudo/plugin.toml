@@ -1,0 +1,17 @@
+id = "dev.hexa.auto-sudo"
+name = "Auto Sudo"
+version = "1.0.0"
+api = "0.3"
+description = "Types your saved login password when sudo asks for it on an SSH session."
+author = "Hexa"
+homepage = "https://github.com/0xtbug/Hexa-plugins/tree/main/auto-sudo"
+
+[permissions]
+ui = true
+sessions = true
+# Remembers whether it is on.
+storage = true
+# Reads what SSH sessions print, to spot "[sudo] password for <you>:".
+"terminal.read" = true
+# Asks Hexa to type the session's saved password. The plugin never sees it.
+"terminal.password" = true
