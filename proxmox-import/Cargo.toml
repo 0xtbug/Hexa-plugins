@@ -1,6 +1,6 @@
 [package]
 name = "proxmox-import"
-version = "1.1.0"
+version = "1.2.0"
 edition = "2024"
 publish = false
 description = "Hexa plugin: imports a Proxmox cluster's VMs and containers as hosts."
