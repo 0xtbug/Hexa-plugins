@@ -15,10 +15,18 @@ Hexa shows them before you install.
 
 ## Install one
 
-1. Download the `.hexa-plugin` file from the plugin's latest
-   [release](https://github.com/0xtbug/Hexa-plugins/releases).
-2. In Hexa, open **Plugins → Install from file** and pick it.
-3. Read the permissions it asks for, then allow them.
+In Hexa, open **Plugins**: the catalog lists every plugin here, with
+**Install** and, once a newer release is out, **Update**. Read the
+permissions it asks for, then allow them.
+
+Each release's package is also attached to its
+[release](https://github.com/0xtbug/Hexa-plugins/releases); a file
+installed with **Install from file** is checked the same way.
+
+Hexa checks what it installs: every release adds the package's SHA-256 to
+`index.json` on the [`catalog`](https://github.com/0xtbug/Hexa-plugins/releases/tag/catalog)
+release, signed with the catalog's key, whose public half is built into
+Hexa. A plugin whose files match shows **Verified**.
 
 ## Add yours
 
@@ -33,7 +41,11 @@ then open a pull request that either:
 
 Every pull request builds and tests each plugin in the catalog, with no
 secrets and read-only access. A maintainer publishes a plugin kept here by
-pushing a tag `<folder>-v<version>`, such as `system-monitor-v1.0.0`.
+pushing a tag `<folder>-v<version>`, such as `system-monitor-v1.0.0`; the
+release workflow tests and packs it, attaches the package, and signs it
+into the catalog index with the `HEXA_CATALOG_KEY` secret (`cargo hexa
+keygen` makes that key). An older version never replaces a newer one in the
+index. Plugins kept in their own repository aren't in the signed index yet.
 
 ## Work on these plugins
 

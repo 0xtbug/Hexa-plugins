@@ -9,6 +9,12 @@ on:
 permissions:
   contents: read
 
+# Every release rewrites the catalog's signed index; one at a time, so two
+# releases can't drop each other's entry.
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -35,3 +41,22 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: ${{ steps.plugin.outputs.dir }}/*.hexa-plugin
+      - name: Add it to the signed catalog index
+        env:
+          HEXA_CATALOG_KEY: ${{ secrets.HEXA_CATALOG_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          DIR: ${{ steps.plugin.outputs.dir }}
+        run: |
+          test -n "$HEXA_CATALOG_KEY" || { echo "the HEXA_CATALOG_KEY secret is missing"; exit 1; }
+          package=$(ls "$DIR"/*.hexa-plugin)
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/$(basename "$package")"
+          gh release view catalog >/dev/null 2>&1 || gh release create catalog --latest=false \
+            --title "Catalog index" --notes "The signed index Hexa reads; every plugin release updates it."
+          mkdir -p .catalog
+          # Only a catalog with no index yet starts a new one; a failed
+          # download stops here rather than drop every other plugin.
+          if gh release view catalog --json assets --jq '.assets[].name' | grep -qx index.json; then
+            gh release download catalog --dir .catalog --pattern 'index.json*'
+          fi
+          cargo hexa index .catalog/index.json "$package" "$url"
+          gh release upload catalog .catalog/index.json .catalog/index.json.sig --clobber
