@@ -25,3 +25,7 @@ path = "examples/hello-command"
 [[plugin]]
 id = "dev.hexa.example.snow-cat"
 path = "examples/snow-cat"
+
+[[plugin]]
+id = "dev.hexa.example.glass"
+path = "examples/glass"

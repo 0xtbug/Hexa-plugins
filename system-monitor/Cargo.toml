@@ -1,6 +1,6 @@
 [package]
 name = "system-monitor"
-version = "1.1.0"
+version = "1.2.0"
 edition = "2024"
 publish = false
 description = "Hexa plugin: CPU, memory, network, disk and uptime of the server you're on, or of this PC."

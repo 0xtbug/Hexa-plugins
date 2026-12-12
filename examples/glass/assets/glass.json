@@ -1,0 +1,16 @@
+{
+  "schemes": [
+    {
+      "name": "Glass Night",
+      "background": "#0d1726",
+      "foreground": "#dbe7f5",
+      "cursor": "#7fd4ff",
+      "ansi": [
+        "#1c2a3d", "#ff6b81", "#7ee2a8", "#ffd27a",
+        "#6cb6ff", "#c79bff", "#5fe0e0", "#c4d2e3",
+        "#3a4d66", "#ff8fa0", "#9bf0c0", "#ffe19e",
+        "#93caff", "#dab8ff", "#8af0f0", "#ffffff"
+      ]
+    }
+  ]
+}
