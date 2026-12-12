@@ -15,6 +15,10 @@ id = "dev.hexa.auto-sudo"
 path = "auto-sudo"
 
 [[plugin]]
+id = "dev.hexa.proxmox-import"
+path = "proxmox-import"
+
+[[plugin]]
 id = "dev.hexa.example.hello-command"
 path = "examples/hello-command"
 

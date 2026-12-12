@@ -1,0 +1,8 @@
+=resources
+[{"cpu":0.0123,"disk":0,"diskread":512000,"diskwrite":1024,"id":"qemu/100","maxcpu":2,"maxdisk":34359738368,"maxmem":4294967296,"mem":1288490188,"name":"web","netin":1200,"netout":3400,"node":"pve","status":"running","tags":"prod;web","template":0,"type":"qemu","uptime":86400,"vmid":100},{"cpu":0.004,"disk":0,"id":"qemu/101","maxcpu":2,"maxdisk":34359738368,"maxmem":2147483648,"mem":805306368,"name":"db","node":"pve","status":"running","template":0,"type":"qemu","uptime":3600,"vmid":101},{"cpu":0,"disk":0,"id":"qemu/102","maxcpu":1,"maxdisk":8589934592,"maxmem":1073741824,"mem":0,"name":"old","node":"pve2","status":"stopped","template":0,"type":"qemu","uptime":0,"vmid":102},{"cpu":0.001,"disk":1073741824,"id":"lxc/200","maxcpu":1,"maxdisk":8589934592,"maxmem":536870912,"mem":67108864,"name":"cache","node":"pve2","status":"running","tags":"cache","template":0,"type":"lxc","uptime":7200,"vmid":200}]
+=pve/qemu/100
+{"result":[{"hardware-address":"00:00:00:00:00:00","ip-addresses":[{"ip-address":"127.0.0.1","ip-address-type":"ipv4","prefix":8},{"ip-address":"::1","ip-address-type":"ipv6","prefix":128}],"name":"lo","statistics":{"rx-bytes":0,"tx-bytes":0}},{"hardware-address":"bc:24:11:2a:3b:4c","ip-addresses":[{"ip-address":"fe80::be24:11ff:fe2a:3b4c","ip-address-type":"ipv6","prefix":64},{"ip-address":"169.254.10.2","ip-address-type":"ipv4","prefix":16},{"ip-address":"10.0.0.11","ip-address-type":"ipv4","prefix":24}],"name":"eth0"}]}
+=pve/qemu/101
+{}
+=pve2/lxc/200
+[{"hwaddr":"00:00:00:00:00:00","inet":"127.0.0.1/8","inet6":"::1/128","name":"lo"},{"hwaddr":"bc:24:11:5d:6e:7f","inet":"10.0.0.21/24","inet6":"fe80::be24:11ff:fe5d:6e7f/64","name":"eth0"}]
