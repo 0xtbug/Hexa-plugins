@@ -56,8 +56,16 @@ pub fn parse(stdout: &str) -> Result<Vec<Guest>, String> {
         .ok_or("unexpected output from the node (no cluster resources)")?;
     let list: Vec<Value> = serde_json::from_str(resources)
         .map_err(|err| format!("couldn't read pvesh's output: {err}"))?;
+    Ok(guests_from(&list, |key| {
+        sections.get(key).and_then(|j| first_ipv4(j))
+    }))
+}
+
+/// The guests in `/cluster/resources`, each running one with the address
+/// `address_of(<node>/<type>/<vmid>)` finds.
+pub fn guests_from(list: &[Value], address_of: impl Fn(&str) -> Option<String>) -> Vec<Guest> {
     let mut guests = Vec::new();
-    for item in &list {
+    for item in list {
         let text = |key: &str| {
             item.get(key)
                 .and_then(Value::as_str)
@@ -86,11 +94,11 @@ pub fn parse(stdout: &str) -> Result<Vec<Guest>, String> {
             address: None,
         };
         if guest.status == "running" {
-            guest.address = sections.get(&guest.key()).and_then(|j| first_ipv4(j));
+            guest.address = address_of(&guest.key());
         }
         guests.push(guest);
     }
-    Ok(guests)
+    guests
 }
 
 /// The first IPv4 in a guest's interfaces, from the QEMU agent

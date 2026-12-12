@@ -8,7 +8,7 @@ Hexa shows them before you install.
 |---|---|
 | [System Monitor](system-monitor) | CPU, memory, network, disk and uptime of the server you're on, or of this PC, in the status bar and a panel. |
 | [Auto Sudo](auto-sudo) | Types your saved login password when sudo asks for it on an SSH session. Hexa types it; the plugin never sees it. |
-| [Proxmox Import](proxmox-import) | Adds a Proxmox cluster's VMs and containers as hosts, from an SSH session to one of its nodes. |
+| [Proxmox Import](proxmox-import) | Adds a Proxmox cluster's VMs and containers as hosts, from an SSH session to one of its nodes or from the Proxmox API on a schedule. |
 | [Example: Hello Command](examples/hello-command) | A palette command that counts its runs. The smallest plugin to read. |
 | [Example: Glass](examples/glass) | A palette command that turns a see-through (Mica or blurred) window on and off, and a "Glass Night" color scheme. Shows `appearance` and `themes`. |
 | [Example: Snow Cat](examples/snow-cat) | Falling snow and a pixel cat, drawn as window decorations. |
