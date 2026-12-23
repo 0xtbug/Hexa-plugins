@@ -13,6 +13,7 @@ impl Plugin for Hello {
             id: "say-hello".into(),
             title: "Say hello".into(),
             keywords: vec!["greet".into(), "halo".into()],
+            shortcut: None,
         })
     }
 

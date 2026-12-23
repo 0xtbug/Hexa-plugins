@@ -18,6 +18,7 @@ impl Plugin for Glass {
             id: "toggle".into(),
             title: "Toggle glass window".into(),
             keywords: vec!["transparent".into(), "mica".into(), "blur".into()],
+            shortcut: Some("ctrl-alt-g".into()),
         })
     }
 
