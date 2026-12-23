@@ -1,0 +1,12 @@
+id = "dev.hexa.snow"
+name = "Snow"
+version = "1.0.0"
+api = "0.9"
+description = "Snow that falls over the window."
+category = "fun"
+icon = "snowflake"
+author = "Hexa"
+homepage = "https://github.com/0xtbug/Hexa-plugins/tree/main/plugins/snow"
+
+[permissions]
+decorations = true

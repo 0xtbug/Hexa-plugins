@@ -1,5 +1,8 @@
 target/
 *.hexa-plugin
+*.hexa-page
+dist/
+.catalog/
 # Your own copy of .cargo/config.toml.example.
 .cargo/config.toml
 # Locked again once these build against Hexa's dev branch instead of a

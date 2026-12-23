@@ -12,22 +12,18 @@ permissions:
 jobs:
   plugins:
     runs-on: ubuntu-latest
+    env:
+      # One build folder for all, so the shared dependencies build once.
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-wasip2
+          components: rustfmt
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: |
-            system-monitor
-            examples/hello-command
-            examples/snow-cat
+          workspaces: plugins/system-monitor -> ../../target
       - run: cargo install --locked --git https://github.com/0xtbug/Hexa --branch dev cargo-hexa
-      - name: Check, build and test every plugin kept here
-        run: |
-          for dir in $(sed -n 's/^path = "\(.*\)"/\1/p' catalog.toml); do
-            echo "::group::$dir"
-            (cd "$dir" && cargo hexa check && cargo hexa build && cargo test)
-            echo "::endgroup::"
-          done
+      - name: Check, build and test every plugin and example
+        run: sh scripts/test.sh

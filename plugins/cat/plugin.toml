@@ -1,0 +1,12 @@
+id = "dev.hexa.cat"
+name = "Cat"
+version = "1.0.0"
+api = "0.9"
+description = "A pixel cat that wanders along the bottom of the window, chases the mouse, and sleeps when nothing happens."
+category = "fun"
+icon = "cat"
+author = "Hexa"
+homepage = "https://github.com/0xtbug/Hexa-plugins/tree/main/plugins/cat"
+
+[permissions]
+decorations = true

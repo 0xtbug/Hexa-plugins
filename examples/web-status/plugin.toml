@@ -1,0 +1,13 @@
+id = "dev.hexa.example.web-status"
+name = "Example: Web Status"
+version = "1.0.0"
+api = "0.9"
+description = "Whether GitHub is up, from its status page."
+author = "Hexa"
+homepage = "https://github.com/0xtbug/Hexa-plugins/tree/main/examples/web-status"
+# The only host this plugin can reach.
+network = ["www.githubstatus.com"]
+
+[permissions]
+ui = true
+network = true

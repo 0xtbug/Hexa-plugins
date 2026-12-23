@@ -1,0 +1,15 @@
+id = "dev.hexa.glass"
+name = "Glass"
+version = "1.3.0"
+api = "0.9"
+description = "A see-through window and a dark color scheme to match, turned on and off from the palette."
+category = "appearance"
+icon = "app-window"
+author = "Hexa"
+homepage = "https://github.com/0xtbug/Hexa-plugins/tree/main/plugins/glass"
+themes = ["assets/glass.json"]
+
+[permissions]
+commands = true
+storage = true
+appearance = true

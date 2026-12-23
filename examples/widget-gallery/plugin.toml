@@ -1,0 +1,11 @@
+id = "dev.hexa.example.widget-gallery"
+name = "Example: Widget Gallery"
+version = "1.0.0"
+api = "0.9"
+description = "Every widget a plugin can show, in one tab."
+author = "Hexa"
+homepage = "https://github.com/0xtbug/Hexa-plugins/tree/main/examples/widget-gallery"
+
+[permissions]
+ui = true
+commands = true

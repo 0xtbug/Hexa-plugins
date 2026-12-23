@@ -1,0 +1,18 @@
+id = "dev.hexa.makeover"
+name = "Makeover"
+version = "1.0.0"
+api = "0.9"
+description = "Gives Hexa another look: colors, corners, icons, and a start page with your hosts as cards in place of the host list. A command turns it off."
+category = "appearance"
+icon = "paintbrush"
+author = "Hexa"
+homepage = "https://github.com/0xtbug/Hexa-plugins/tree/main/plugins/makeover"
+
+[permissions]
+ui = true
+commands = true
+storage = true
+appearance = true
+pages = true
+"hosts.read" = true
+"sessions.control" = true

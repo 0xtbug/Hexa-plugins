@@ -1,0 +1,17 @@
+id = "dev.hexa.system-monitor"
+name = "System Monitor"
+version = "1.5.0"
+api = "0.9"
+description = "CPU, memory, network, disk and uptime of the server you're on, or of this PC, in the status bar and a panel."
+category = "monitoring"
+icon = "activity"
+author = "Hexa"
+homepage = "https://github.com/0xtbug/Hexa-plugins/tree/main/plugins/system-monitor"
+
+[permissions]
+ui = true
+sessions = true
+"local.stats" = true
+# Runs one fixed, read-only command on servers you allow:
+# cat /proc/stat /proc/meminfo /proc/net/dev /proc/uptime /proc/loadavg; df -kP /
+"remote.exec" = true

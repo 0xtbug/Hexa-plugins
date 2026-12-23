@@ -1,0 +1,13 @@
+id = "dev.hexa.example.custom-page"
+name = "Example: Custom Page"
+version = "1.0.0"
+api = "0.9"
+description = "Adds a page to the list at the left and gives Hexa another accent color."
+author = "Hexa"
+homepage = "https://github.com/0xtbug/Hexa-plugins/tree/main/examples/custom-page"
+
+[permissions]
+ui = true
+pages = true
+appearance = true
+"hosts.read" = true

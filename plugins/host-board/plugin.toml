@@ -1,0 +1,18 @@
+id = "dev.hexa.host-board"
+name = "Host Board"
+version = "1.0.0"
+api = "0.9"
+description = "Your saved hosts as a table in a tab: search, open with a click, star from the right-click menu, and mark errors in terminals."
+category = "hosts"
+icon = "layout-list"
+author = "Hexa"
+homepage = "https://github.com/0xtbug/Hexa-plugins/tree/main/plugins/host-board"
+
+[permissions]
+ui = true
+commands = true
+storage = true
+"hosts.read" = true
+"hosts.edit" = true
+"sessions.control" = true
+"terminal.highlight" = true

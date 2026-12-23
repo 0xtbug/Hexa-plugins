@@ -1,0 +1,23 @@
+[package]
+name = "host-board"
+version = "1.0.0"
+edition = "2024"
+publish = false
+description = "Hexa plugin: saved hosts in a tab, with a search, menu items and marked errors."
+
+# Built on its own for wasm32-wasip2.
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+hexa-plugin-sdk = { git = "https://github.com/0xtbug/Hexa", branch = "dev" }
+
+[dev-dependencies]
+hexa-plugin-test = { git = "https://github.com/0xtbug/Hexa", branch = "dev" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

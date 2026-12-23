@@ -1,0 +1,13 @@
+id = "dev.hexa.example.server-uptime"
+name = "Example: Server Uptime"
+version = "1.0.0"
+api = "0.9"
+description = "The uptime of the server in front, in the status bar."
+author = "Hexa"
+homepage = "https://github.com/0xtbug/Hexa-plugins/tree/main/examples/server-uptime"
+
+[permissions]
+ui = true
+sessions = true
+# Runs one read-only command on servers you allow: cat /proc/uptime
+"remote.exec" = true

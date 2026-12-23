@@ -1,0 +1,15 @@
+id = "dev.hexa.careful-typing"
+name = "Careful Typing"
+version = "1.0.0"
+api = "0.9"
+description = "Asks before a dangerous command such as rm -rf is sent, and completes commands you typed before."
+category = "terminal"
+icon = "shield-alert"
+author = "Hexa"
+homepage = "https://github.com/0xtbug/Hexa-plugins/tree/main/plugins/careful-typing"
+
+[permissions]
+ui = true
+sessions = true
+storage = true
+"terminal.intercept" = true

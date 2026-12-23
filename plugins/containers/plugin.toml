@@ -1,0 +1,18 @@
+id = "dev.hexa.containers"
+name = "Containers"
+version = "1.0.0"
+api = "0.9"
+description = "Lists the Docker containers of the server you are on, or of this PC, and opens a shell in one as a terminal tab."
+category = "terminal"
+icon = "container"
+author = "Hexa"
+homepage = "https://github.com/0xtbug/Hexa-plugins/tree/main/plugins/containers"
+programs = ["docker"]
+
+[permissions]
+ui = true
+commands = true
+sessions = true
+terminals = true
+programs = true
+"remote.exec" = true

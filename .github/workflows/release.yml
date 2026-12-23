@@ -1,8 +1,11 @@
 name: Release
 
-# A maintainer pushes <folder>-v<version>, such as system-monitor-v1.0.0;
-# the folder may be under examples/.
+# Publishes plugins so people can install them from Hexa's catalog. A
+# maintainer either presses "Run workflow", which publishes every version
+# that isn't out yet, or pushes a tag <folder>-v<version>, such as
+# system-monitor-v1.0.0, for one plugin.
 on:
+  workflow_dispatch:
   push:
     tags: ["*-v*"]
 
@@ -20,43 +23,18 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-wasip2
+          components: rustfmt
       - run: cargo install --locked --git https://github.com/0xtbug/Hexa --branch dev cargo-hexa
-      - name: Find the plugin
-        id: plugin
-        run: |
-          name="${GITHUB_REF_NAME%-v*}"
-          dir=$(sed -n 's/^path = "\(.*\)"/\1/p' catalog.toml | grep -E "(^|/)$name\$" | head -1)
-          test -n "$dir" || { echo "no plugin folder named $name in catalog.toml"; exit 1; }
-          version=$(sed -n 's/^version = "\(.*\)"/\1/p' "$dir/plugin.toml" | head -1)
-          test "v$version" = "${GITHUB_REF_NAME##*-}" || { echo "plugin.toml says $version"; exit 1; }
-          echo "dir=$dir" >> "$GITHUB_OUTPUT"
-      - name: Test and pack
-        working-directory: ${{ steps.plugin.outputs.dir }}
-        run: cargo hexa check && cargo hexa build && cargo test && cargo hexa pack
-      - uses: softprops/action-gh-release@v2
-        with:
-          files: ${{ steps.plugin.outputs.dir }}/*.hexa-plugin
-      - name: Add it to the signed catalog index
+      - name: Test, pack, publish and sign into the index
         env:
           HEXA_CATALOG_KEY: ${{ secrets.HEXA_CATALOG_KEY }}
           GH_TOKEN: ${{ github.token }}
-          DIR: ${{ steps.plugin.outputs.dir }}
-        run: |
-          test -n "$HEXA_CATALOG_KEY" || { echo "the HEXA_CATALOG_KEY secret is missing"; exit 1; }
-          package=$(ls "$DIR"/*.hexa-plugin)
-          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/$(basename "$package")"
-          gh release view catalog >/dev/null 2>&1 || gh release create catalog --latest=false \
-            --title "Catalog index" --notes "The signed index Hexa reads; every plugin release updates it."
-          mkdir -p .catalog
-          # Only a catalog with no index yet starts a new one; a failed
-          # download stops here rather than drop every other plugin.
-          if gh release view catalog --json assets --jq '.assets[].name' | grep -qx index.json; then
-            gh release download catalog --dir .catalog --pattern 'index.json*'
-          fi
-          cargo hexa index .catalog/index.json "$package" "$url"
-          gh release upload catalog .catalog/index.json .catalog/index.json.sig --clobber
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: sh scripts/publish.sh "$TAG"

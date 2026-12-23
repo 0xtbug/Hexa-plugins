@@ -1,9 +1,0 @@
-id = "dev.hexa.example.snow-cat"
-name = "Example: Snow Cat"
-version = "1.5.0"
-api = "0.7"
-description = "Falling snow and a pixel cat that wanders along the bottom of the window."
-author = "Hexa"
-
-[permissions]
-decorations = true

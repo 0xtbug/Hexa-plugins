@@ -1,0 +1,11 @@
+id = "dev.hexa.example.own-terminal"
+name = "Example: Own Terminal"
+version = "1.0.0"
+api = "0.9"
+description = "A terminal tab drawn by the plugin: it shows back what you type."
+author = "Hexa"
+homepage = "https://github.com/0xtbug/Hexa-plugins/tree/main/examples/own-terminal"
+
+[permissions]
+commands = true
+terminals = true
