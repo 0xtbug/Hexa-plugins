@@ -3,6 +3,7 @@ name = "custom-page"
 version = "1.0.0"
 edition = "2024"
 publish = false
+license = "Apache-2.0"
 description = "Hexa plugin example: Adds a page to the list at the left and gives Hexa another accent color."
 
 # Built on its own for wasm32-wasip2.

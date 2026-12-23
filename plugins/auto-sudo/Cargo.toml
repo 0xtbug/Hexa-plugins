@@ -3,6 +3,7 @@ name = "auto-sudo"
 version = "1.4.0"
 edition = "2024"
 publish = false
+license = "Apache-2.0"
 description = "Hexa plugin: types your saved login password at sudo prompts."
 
 # Built on its own for wasm32-wasip2.

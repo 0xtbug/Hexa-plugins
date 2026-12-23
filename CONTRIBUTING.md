@@ -24,6 +24,9 @@ A plugin in `plugins/` needs:
   in `screenshots/` (up to 6, `.png` or `.jpg`, shown in name order) and the
   `CHANGELOG.md`, if there is one.
 
+What you add to this repository is licensed under
+[Apache-2.0](LICENSE), like the rest of it.
+
 A new example goes in `examples/`: one topic, one file, with tests, and a
 line in [`examples/README.md`](examples/README.md).
 

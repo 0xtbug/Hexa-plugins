@@ -3,6 +3,7 @@ name = "web-status"
 version = "1.0.0"
 edition = "2024"
 publish = false
+license = "Apache-2.0"
 description = "Hexa plugin example: Whether GitHub is up, from its status page."
 
 # Built on its own for wasm32-wasip2.

@@ -3,6 +3,7 @@ name = "own-terminal"
 version = "1.0.0"
 edition = "2024"
 publish = false
+license = "Apache-2.0"
 description = "Hexa plugin example: A terminal tab drawn by the plugin: it shows back what you type."
 
 # Built on its own for wasm32-wasip2.

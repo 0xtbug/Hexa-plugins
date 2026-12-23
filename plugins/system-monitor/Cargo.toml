@@ -3,6 +3,7 @@ name = "system-monitor"
 version = "1.5.0"
 edition = "2024"
 publish = false
+license = "Apache-2.0"
 description = "Hexa plugin: CPU, memory, network, disk and uptime of the server you're on, or of this PC."
 
 # Built on its own for wasm32-wasip2.

@@ -3,6 +3,7 @@ name = "widget-gallery"
 version = "1.0.0"
 edition = "2024"
 publish = false
+license = "Apache-2.0"
 description = "Hexa plugin example: Every widget a plugin can show, in one tab."
 
 # Built on its own for wasm32-wasip2.

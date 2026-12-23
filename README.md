@@ -68,3 +68,7 @@ first plugin step by step, every call with sample code, testing, and
 publishing. The [examples](examples) each show one part of the API.
 
 To get your plugin into the catalog, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[Apache-2.0](LICENSE), the same as Hexa.

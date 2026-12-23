@@ -3,6 +3,7 @@ name = "makeover"
 version = "1.0.0"
 edition = "2024"
 publish = false
+license = "Apache-2.0"
 description = "Hexa plugin: another look, other icons, and a start page with cards."
 
 # Built on its own for wasm32-wasip2.
