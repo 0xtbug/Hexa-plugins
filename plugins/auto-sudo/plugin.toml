@@ -1,6 +1,6 @@
 id = "dev.hexa.auto-sudo"
 name = "Auto Sudo"
-version = "1.4.0"
+version = "1.4.1"
 api = "0.9"
 description = "Types your saved login password when sudo asks for it on an SSH session."
 category = "terminal"

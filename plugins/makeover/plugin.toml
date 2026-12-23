@@ -1,6 +1,6 @@
 id = "dev.hexa.makeover"
 name = "Makeover"
-version = "1.0.0"
+version = "1.0.1"
 api = "0.9"
 description = "Gives Hexa another look: colors, corners, icons, and a start page with your hosts as cards in place of the host list. A command turns it off."
 category = "appearance"

@@ -21,8 +21,10 @@ A plugin in `plugins/` needs:
 - a `category` and an `icon` in `plugin.toml`, so people can find it;
 - a `README.md` that says what it does, how to use it, and why it asks for
   each permission. The catalog shows it before installing, with the pictures
-  in `screenshots/` (up to 6, `.png` or `.jpg`, shown in name order) and the
-  `CHANGELOG.md`, if there is one.
+  in `screenshots/` (up to 6, `.png` or `.jpg`, shown in name order);
+- a `CHANGELOG.md`, newest version first, with a `## 1.0.0 (2026-12-24)`
+  heading for each version. The catalog shows it as **What's new**, and the
+  checks fail when the current version isn't in it.
 
 What you add to this repository is licensed under
 [Apache-2.0](LICENSE), like the rest of it.

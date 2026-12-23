@@ -1,6 +1,6 @@
 id = "dev.hexa.proxmox-import"
 name = "Proxmox Import"
-version = "1.5.0"
+version = "1.5.1"
 api = "0.9"
 description = "Adds the VMs and containers of a Proxmox cluster as hosts, from an SSH session to one of its nodes or from the Proxmox API on a schedule."
 category = "hosts"

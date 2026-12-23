@@ -1,6 +1,6 @@
 id = "dev.hexa.file-tools"
 name = "File Tools"
-version = "1.0.0"
+version = "1.0.1"
 api = "0.9"
 description = "Adds to the right-click menu of files: edit in VS Code (saving sends a server file back), compress on the server, and copy the path."
 category = "files"

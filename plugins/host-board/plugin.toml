@@ -1,6 +1,6 @@
 id = "dev.hexa.host-board"
 name = "Host Board"
-version = "1.0.0"
+version = "1.0.1"
 api = "0.9"
 description = "Your saved hosts as a table in a tab: search, open with a click, star from the right-click menu, and mark errors in terminals."
 category = "hosts"

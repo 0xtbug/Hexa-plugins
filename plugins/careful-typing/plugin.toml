@@ -1,6 +1,6 @@
 id = "dev.hexa.careful-typing"
 name = "Careful Typing"
-version = "1.0.0"
+version = "1.0.1"
 api = "0.9"
 description = "Asks before a dangerous command such as rm -rf is sent, and completes commands you typed before."
 category = "terminal"

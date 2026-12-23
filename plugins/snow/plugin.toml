@@ -1,6 +1,6 @@
 id = "dev.hexa.snow"
 name = "Snow"
-version = "1.0.0"
+version = "1.0.1"
 api = "0.9"
 description = "Snow that falls over the window."
 category = "fun"

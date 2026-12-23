@@ -48,11 +48,14 @@ for dir in $todo; do
   release="$(basename "$dir")-v$(field version "$dir")"
   package="$(field id "$dir")-$(field version "$dir").hexa-plugin"
   page="$(field id "$dir")-$(field version "$dir").hexa-page"
+  { sh scripts/changelog.sh "$dir/CHANGELOG.md" "$(field version "$dir")"
+    printf '\n[About this plugin](https://github.com/%s/tree/main/%s)\n' "$GITHUB_REPOSITORY" "$dir"
+  } >.catalog/notes.md
   if gh release view "$release" >/dev/null 2>&1; then
     gh release upload "$release" "dist/$package" "dist/$page" --clobber
   else
     gh release create "$release" "dist/$package" "dist/$page" --target "$GITHUB_SHA" \
-      --title "$(field name "$dir") $(field version "$dir")" --notes-file "$dir/README.md"
+      --title "$(field name "$dir") $(field version "$dir")" --notes-file .catalog/notes.md
   fi
   files="https://github.com/$GITHUB_REPOSITORY/releases/download/$release"
   cargo hexa index .catalog/index.json "dist/$package" "$files/$package" \

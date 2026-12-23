@@ -1,6 +1,6 @@
 id = "dev.hexa.containers"
 name = "Containers"
-version = "1.0.0"
+version = "1.0.1"
 api = "0.9"
 description = "Lists the Docker containers of the server you are on, or of this PC, and opens a shell in one as a terminal tab."
 category = "terminal"
